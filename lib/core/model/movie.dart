@@ -1,0 +1,77 @@
+class Movie {
+  double imdbRating = 0;
+  String classification = '';
+  String length = '';
+  String title = '';
+  List<Genre> genreList = [];
+
+  Movie(
+      {required this.imdbRating,
+      required this.classification,
+      required this.length,
+      required this.title,
+      required this.genreList});
+
+  static const keyImdbRating = 'imdb_rating';
+  static const keyLength = 'length';
+  static const keyClassification = 'classification';
+  static const keyGenres = 'genres';
+  static const keyTitle = 'title';
+  static const keyMovies = 'movies';
+
+  factory Movie.fromJson(Map<String, dynamic> map) {
+    return Movie(
+        imdbRating: map[keyImdbRating],
+        classification: map[keyClassification],
+        genreList: (map[keyGenres] as List).map<Genre>((e) => Genre.getGenre(e)).toList(),
+        title: map[keyTitle],
+        length: map[keyLength]);
+  }
+}
+
+class GenreMovie {
+  Movie movie;
+  Genre genre;
+
+  GenreMovie({required this.movie, required this.genre});
+}
+
+class Genre {
+  final String name;
+
+  const Genre._internal(this.name);
+
+  static const action = Genre._internal('Action');
+  static const crime = Genre._internal('Crime');
+  static const drama = Genre._internal('Drama');
+  static const biography = Genre._internal('Biography');
+  static const history = Genre._internal('History');
+  static const animation = Genre._internal('Animation');
+  static const adventure = Genre._internal('Adventure');
+  static const sciFi = Genre._internal('Sci-Fi');
+  static const romance = Genre._internal('Romance');
+  static const family = Genre._internal('Family');
+  static const thriller = Genre._internal('Thriller');
+  static const war = Genre._internal('War');
+  static const mystery = Genre._internal('Mystery');
+
+  static List<Genre> get list => [
+        action,
+        crime,
+        drama,
+        biography,
+        history,
+        animation,
+        adventure,
+        sciFi,
+        romance,
+        family,
+        thriller,
+        war,
+        mystery
+      ];
+
+  static Genre getGenre(String name) {
+    return list.firstWhere((e) => e.name == name);
+  }
+}
