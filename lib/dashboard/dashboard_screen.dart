@@ -90,10 +90,11 @@ class MovieListView extends StatelessWidget {
   }
 }
 
+const fontWeight = FontWeight.w900;
+const fontSize = 60.0;
+
 class BorderText extends StatelessWidget {
   final String text;
-  static final fontWeight = FontWeight.w900;
-  static final fontSize = 60.0;
 
   const BorderText(this.text, {super.key});
 
