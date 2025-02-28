@@ -29,13 +29,6 @@ class Movie {
   }
 }
 
-class GenreMovie {
-  Movie movie;
-  Genre genre;
-
-  GenreMovie({required this.movie, required this.genre});
-}
-
 class Genre {
   final String name;
 

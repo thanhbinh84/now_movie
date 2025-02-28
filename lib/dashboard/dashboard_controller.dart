@@ -6,7 +6,7 @@ import 'package:now_movie/core/repository/movie_repository.dart';
 
 class DashboardController extends BaseController {
   final movieRepository = Get.find<MovieRepository>();
-  final genreMovieList = Rx<List<GenreMovie>>([]);
+  final genreMovieMap = Rx<Map<Genre, List<Movie>>>({});
   List<Movie> movieList = [];
 
   @override
@@ -19,22 +19,27 @@ class DashboardController extends BaseController {
     try {
       loading();
       movieList = await movieRepository.getMovieList();
-      genreMovieList.value = _generateGenreMovieList(movieList);
-      genreMovieList.refresh();
+      genreMovieMap.value = _generateSortedGenreMovieMap(movieList);
+      genreMovieMap.refresh();
       success();
     } catch (e, s) {
       error(error: e.toString(), stackTrace: s);
     }
   }
 
-  List<GenreMovie> _generateGenreMovieList(List<Movie> movieList) {
-    List<GenreMovie> genreMovieList = [];
+  Map<Genre, List<Movie>> _generateSortedGenreMovieMap(List<Movie> movieList) {
+    Map<Genre, List<Movie>> genreMovieMap = {};
     for (Movie movie in movieList) {
       for (Genre genre in movie.genreList) {
-        genreMovieList.add(GenreMovie(movie: movie, genre: genre));
+        var list = genreMovieMap[genre];
+        genreMovieMap[genre] = list != null ? [...list, movie] : [movie];
       }
     }
-    return genreMovieList;
+    for (var genre in genreMovieMap.keys) {
+      genreMovieMap[genre]
+          ?.sort((Movie left, Movie right) => left.imdbRating.compareTo(right.imdbRating));
+    }
+    return genreMovieMap;
   }
 
   goToMovieScreen() => Get.toNamed(Routes.movie);
