@@ -1,16 +1,29 @@
 # now_movie
 
-A new Flutter project.
+### Project structure
 
-## Getting Started
+MVVM pattern is applied with VM is GetxController (GetX)
 
-This project is a starting point for a Flutter application.
+- Architecture: https://bloclibrary.dev/architecture/
 
-A few resources to get you started if this is your first Flutter project:
+- State Management: https://pub.dev/packages/get
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Folders are grouped by features
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+    feature (e.g dashboard)
+
+    |__ controllers
+
+    |__ screens
+
+    core
+
+    |__ controller [base controller]
+
+    |__ model  [shared model]
+
+    |__ repository
+
+    |__ util
+
+    |__ widget  [shared widget]
