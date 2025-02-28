@@ -23,17 +23,20 @@ class MovieView extends GetView<DashboardController> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        CachedNetworkImage(
-          width: Get.context?.width,
-          imageUrl: movie.backdrop,
-          progressIndicatorBuilder: (context, url, downloadProgress) =>
-              CircularProgressIndicator(value: downloadProgress.progress),
-          errorWidget: (context, url, error) => Icon(Icons.error),
-        ),
-        DetailsView(movie)
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          CachedNetworkImage(
+            fit: BoxFit.fitWidth,
+            width: MediaQuery.of(context).size.width,
+            imageUrl: movie.backdrop,
+            progressIndicatorBuilder: (context, url, downloadProgress) =>
+                CircularProgressIndicator(value: downloadProgress.progress),
+            errorWidget: (context, url, error) => Icon(Icons.error),
+          ),
+          DetailsView(movie)
+        ],
+      ),
     );
   }
 }

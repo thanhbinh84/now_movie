@@ -58,13 +58,14 @@ class MovieListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: Sizes.movieItemListHeight,
+      height: movieItemListHeight,
       child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: movieList.length,
-          itemBuilder: (BuildContext context, int index) {
-            return MovieItem(movieList[index], index);
-          }, ),
+        scrollDirection: Axis.horizontal,
+        itemCount: movieList.length,
+        itemBuilder: (BuildContext context, int index) {
+          return MovieItem(movieList[index], index);
+        },
+      ),
     );
   }
 }
@@ -85,8 +86,8 @@ class MovieItem extends GetView<DashboardController> {
             Padding(
               padding: const EdgeInsets.only(left: paddingS),
               child: CachedNetworkImage(
-                width: Sizes.movieItemListWidth,
-                height: Sizes.movieItemListHeight,
+                width: movieItemListWidth,
+                height: movieItemListHeight,
                 imageUrl: movie.poster,
                 progressIndicatorBuilder: (context, url, downloadProgress) =>
                     CircularProgressIndicator(value: downloadProgress.progress),
@@ -96,7 +97,6 @@ class MovieItem extends GetView<DashboardController> {
             Positioned.fill(
                 child: Container(
                     alignment: Alignment.bottomLeft,
-                    padding: EdgeInsets.only(bottom: paddingS),
                     child: BorderText('${index + 1}')))
           ])),
     );
