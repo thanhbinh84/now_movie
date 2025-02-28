@@ -1,11 +1,11 @@
 class Movie {
-  double imdbRating = 0;
-  String classification = '';
-  String length = '';
-  String title = '';
-  List<Genre> genreList = [];
-  String backdrop = '';
-  String poster = '';
+  final double imdbRating;
+  final String classification;
+  final String length;
+  final String title;
+  final List<Genre> genreList;
+  final String backdrop;
+  final String poster;
 
   Movie(
       {required this.imdbRating,
