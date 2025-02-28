@@ -12,6 +12,7 @@ class App extends StatelessWidget {
       initialRoute: Routes.dashboard,
       getPages: Routes.routes,
       theme: ThemeData(
+        scaffoldBackgroundColor: Colors.black,
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),

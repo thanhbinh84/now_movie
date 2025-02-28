@@ -54,6 +54,6 @@ class BaseScreen extends StatelessWidget {
 
   _appBar(ctx) => AppBar(
       title: Text(title!),
-      backgroundColor: Theme.of(ctx).colorScheme.inversePrimary,
+      backgroundColor: Colors.white,
       actions: appBarActions);
 }

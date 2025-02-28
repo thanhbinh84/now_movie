@@ -37,7 +37,7 @@ class DashboardController extends BaseController {
     }
     for (var genre in genreMovieMap.keys) {
       genreMovieMap[genre]
-          ?.sort((Movie left, Movie right) => left.imdbRating.compareTo(right.imdbRating));
+          ?.sort((Movie left, Movie right) => right.imdbRating.compareTo(left.imdbRating));
     }
     return genreMovieMap;
   }
