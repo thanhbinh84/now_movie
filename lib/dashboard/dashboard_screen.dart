@@ -37,7 +37,7 @@ class GenreListView extends GetView<DashboardController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.only(top: 25, bottom: 15),
+                padding: const EdgeInsets.only(top: paddingL, bottom: paddingM),
                 child: Text(
                   genre.name,
                   style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 25),
@@ -63,29 +63,42 @@ class MovieListView extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           itemCount: movieList.length,
           itemBuilder: (BuildContext context, int index) {
-            final movie = movieList[index];
-            return Padding(
-              padding: const EdgeInsets.only(right: 15),
-              child: Stack(children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: CachedNetworkImage(
-                    width: Sizes.movieItemListWidth,
-                    height: Sizes.movieItemListHeight,
-                    imageUrl: movie.poster,
-                    progressIndicatorBuilder: (context, url, downloadProgress) =>
-                        CircularProgressIndicator(value: downloadProgress.progress),
-                    errorWidget: (context, url, error) => Icon(Icons.error),
-                  ),
-                ),
-                Positioned.fill(
-                    child: Container(
-                        alignment: Alignment.bottomLeft,
-                        padding: EdgeInsets.only(bottom: 10),
-                        child: BorderText('${index + 1}')))
-              ]),
-            );
-          }),
+            return MovieItem(movieList[index], index);
+          }, ),
+    );
+  }
+}
+
+class MovieItem extends GetView<DashboardController> {
+  final Movie movie;
+  final int index;
+
+  const MovieItem(this.movie, this.index, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () => controller.goToMovieScreen(movie),
+      child: Padding(
+          padding: const EdgeInsets.only(right: paddingM),
+          child: Stack(children: [
+            Padding(
+              padding: const EdgeInsets.only(left: paddingS),
+              child: CachedNetworkImage(
+                width: Sizes.movieItemListWidth,
+                height: Sizes.movieItemListHeight,
+                imageUrl: movie.poster,
+                progressIndicatorBuilder: (context, url, downloadProgress) =>
+                    CircularProgressIndicator(value: downloadProgress.progress),
+                errorWidget: (context, url, error) => Icon(Icons.error),
+              ),
+            ),
+            Positioned.fill(
+                child: Container(
+                    alignment: Alignment.bottomLeft,
+                    padding: EdgeInsets.only(bottom: paddingS),
+                    child: BorderText('${index + 1}')))
+          ])),
     );
   }
 }

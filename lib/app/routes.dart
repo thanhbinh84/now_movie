@@ -1,6 +1,7 @@
 import 'package:now_movie/dashboard/dashboard_controller.dart';
 import 'package:now_movie/dashboard/dashboard_screen.dart';
 import 'package:get/get.dart';
+import 'package:now_movie/movie/movie_screen.dart';
 
 class Routes {
   static const dashboard = '/dashboard';
@@ -8,6 +9,7 @@ class Routes {
 
   static final routes = [
     GetPage(name: dashboard, page: () => const DashboardScreen(), binding: DashboardBinding()),
+    GetPage(name: movie, page: () => const MovieScreen()),
   ];
 }
 

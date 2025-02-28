@@ -6,9 +6,11 @@ class Movie {
   final List<Genre> genreList;
   final String backdrop;
   final String poster;
+  final String description;
 
   Movie(
       {required this.imdbRating,
+      required this.description,
       required this.classification,
       required this.length,
       required this.title,
@@ -24,9 +26,11 @@ class Movie {
   static const keyMovies = 'movies';
   static const keyPoster = 'poster';
   static const keyBackdrop = 'backdrop';
+  static const keyDescription = 'overview';
 
   factory Movie.fromJson(Map<String, dynamic> map) {
     return Movie(
+        description: map[keyDescription],
         poster: map[keyPoster],
         backdrop: map[keyBackdrop],
         imdbRating: map[keyImdbRating],
