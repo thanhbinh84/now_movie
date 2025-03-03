@@ -36,3 +36,8 @@ Folders are grouped by features
 
 ## Screen record:
 
+
+
+https://github.com/user-attachments/assets/75b6cf8c-8d58-4668-9112-3d28b37c625a
+
+
