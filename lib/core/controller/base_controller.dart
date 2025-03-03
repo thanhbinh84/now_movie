@@ -1,6 +1,5 @@
-import 'package:now_movie/core/util/utils.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:now_movie/core/util/error_handler.dart';
 
 class BaseController extends GetxController with StateMixin {
   @override
@@ -17,7 +16,7 @@ class BaseController extends GetxController with StateMixin {
   }
   error({String? error, StackTrace? stackTrace}) {
     if(error != null) {
-      Utils.handleError(error, s: stackTrace);
+      ErrorHandler.handleError(error, s: stackTrace);
     }
     change(null, status: RxStatus.error());
   }
