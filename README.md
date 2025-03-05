@@ -28,6 +28,17 @@ Folders are grouped by features
 
     |__ widget  [shared widget]
 
+## Test strategy:
+
+- Follow ATDD: All criteria of features should be included in test cases
+  
+- Meet 100% test coverage to make sure every corner is hit and eliminate redundant code.
+  
+- Add journey test to make sure the app works in real life with current stage before releasing
+
+![Screenshot 2025-03-05 at 08 49 22](https://github.com/user-attachments/assets/4bb0c67a-9b96-4bbc-8e3e-e303c22db310)
+
+
 ## Screenshots: 
 
 | ![Screenshot_1740748372](https://github.com/user-attachments/assets/e7230bda-b036-450b-86d6-1f9a67b7cf3b) | ![Screenshot_1740748750](https://github.com/user-attachments/assets/75902fbf-fb29-47fd-80b8-f578d1a07309)|
