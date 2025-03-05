@@ -3,41 +3,27 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:now_movie/core/model/movie.dart';
 import 'package:now_movie/core/util/sizes.dart';
-import 'package:now_movie/core/widget/base_screen.dart';
-import 'package:now_movie/dashboard/dashboard_controller.dart';
+import 'package:now_movie/movie/movie_controller.dart';
 
-class MovieScreen extends StatelessWidget {
+class MovieScreen extends GetView<MovieController> {
   const MovieScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final movie = Get.arguments;
-    return BaseScreen(MovieView(movie));
-  }
-}
-
-class MovieView extends GetView<DashboardController> {
-  final Movie movie;
-
-  const MovieView(this.movie, {super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
+    return Obx(() {
+      final movie = controller.movie.value;
+      return SingleChildScrollView(
+          child: Column(
         children: [
           CachedNetworkImage(
             fit: BoxFit.fitWidth,
             width: MediaQuery.of(context).size.width,
             imageUrl: movie.backdrop,
-            progressIndicatorBuilder: (context, url, downloadProgress) =>
-                CircularProgressIndicator(value: downloadProgress.progress),
-            errorWidget: (context, url, error) => Icon(Icons.error),
           ),
           DetailsView(movie)
         ],
-      ),
-    );
+      ));
+    });
   }
 }
 
@@ -54,7 +40,10 @@ class DetailsView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(movie.title,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.bold)),
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
+                  ?.copyWith(color: Colors.white, fontWeight: FontWeight.bold)),
           SizedBox(height: paddingL),
           Row(children: movie.genreList.map((genre) => TextBox(genre.name)).toList()),
           SizedBox(height: paddingM),
@@ -84,11 +73,14 @@ class TextBox extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(paddingXS),
       margin: EdgeInsets.only(right: paddingXS),
-      decoration:
-          BoxDecoration(color: Color.fromRGBO(65, 65, 65, 1), borderRadius: BorderRadius.all(Radius.circular(5))),
+      decoration: BoxDecoration(
+          color: Color.fromRGBO(65, 65, 65, 1), borderRadius: BorderRadius.all(Radius.circular(5))),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Color.fromRGBO(198, 198, 198, 1)),
+        style: Theme.of(context)
+            .textTheme
+            .bodyMedium
+            ?.copyWith(color: Color.fromRGBO(198, 198, 198, 1)),
       ),
     );
   }

@@ -5,6 +5,7 @@ import 'package:now_movie/core/model/movie.dart';
 import 'package:now_movie/core/repository/movie_repository.dart';
 
 class DashboardController extends BaseController {
+  static DashboardController get to => Get.find();
   final movieRepository = Get.find<MovieRepository>();
   final genreMovieMap = Rx<Map<Genre, List<Movie>>>({});
   List<Movie> movieList = [];

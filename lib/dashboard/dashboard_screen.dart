@@ -11,17 +11,17 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BaseScreen(title: 'Now Movies', GenreListView());
+    return BaseScreen(title: 'Now Movies', GenreListView(), controller: DashboardController.to);
   }
 }
 
-class GenreListView extends GetView<DashboardController> {
+class GenreListView extends StatelessWidget {
   const GenreListView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      final genreMovieMap = controller.genreMovieMap.value;
+      final genreMovieMap = DashboardController.to.genreMovieMap.value;
       return _listView(context, genreMovieMap);
     });
   }
@@ -70,7 +70,7 @@ class MovieListView extends StatelessWidget {
   }
 }
 
-class MovieItem extends GetView<DashboardController> {
+class MovieItem extends StatelessWidget {
   final Movie movie;
   final int index;
 
@@ -79,7 +79,7 @@ class MovieItem extends GetView<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => controller.goToMovieScreen(movie),
+      onTap: () => DashboardController.to.goToMovieScreen(movie),
       child: Padding(
           padding: const EdgeInsets.only(right: paddingM),
           child: Stack(children: [
@@ -89,9 +89,6 @@ class MovieItem extends GetView<DashboardController> {
                 width: movieItemListWidth,
                 height: movieItemListHeight,
                 imageUrl: movie.poster,
-                progressIndicatorBuilder: (context, url, downloadProgress) =>
-                    CircularProgressIndicator(value: downloadProgress.progress),
-                errorWidget: (context, url, error) => Icon(Icons.error),
               ),
             ),
             Positioned.fill(

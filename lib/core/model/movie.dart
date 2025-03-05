@@ -1,22 +1,23 @@
 class Movie {
-  final double imdbRating;
-  final String classification;
-  final String length;
-  final String title;
-  final List<Genre> genreList;
-  final String backdrop;
-  final String poster;
-  final String description;
+  double imdbRating;
+  String classification;
+  String length;
+  String title;
+  List<Genre> genreList;
+  String backdrop;
+  String poster;
+  String description;
 
   Movie(
-      {required this.imdbRating,
-      required this.description,
-      required this.classification,
-      required this.length,
-      required this.title,
-      required this.backdrop,
-      required this.poster,
-      required this.genreList});
+      {this.imdbRating = 0,
+      this.description = '',
+      this.classification = '',
+      this.length = '',
+      this.title = '',
+      this.backdrop = '',
+      this.poster = '',
+      List<Genre>? genreList})
+      : genreList = genreList ?? [];
 
   static const keyImdbRating = 'imdb_rating';
   static const keyLength = 'length';
