@@ -11,11 +11,9 @@ dependencies:
   flutter:
     sdk: flutter
 
-  cupertino_icons: ^1.0.8
   get: ^4.6.6
   flutter_spinkit: ^5.0.0
   fluttertoast: ^8.0.6
-  grouped_list: ^6.0.0
   collection: ^1.19.0
   cached_network_image: ^3.4.1
 
