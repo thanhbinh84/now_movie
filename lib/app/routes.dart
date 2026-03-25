@@ -10,7 +10,13 @@ class Routes {
 
   static final routes = [
     GetPage(name: dashboard, page: () => const DashboardScreen(), binding: DashboardBinding()),
-    GetPage(name: movie, page: () => const MovieScreen(), transition: Transition.zoom, binding: MovieBinding()),
+    GetPage(
+        name: movie,
+        page: () => const MovieScreen(),
+        transition: Transition.zoom,
+        transitionDuration: Duration(seconds: 5),
+        binding: MovieBinding(),
+        opaque: false),
   ];
 }
 

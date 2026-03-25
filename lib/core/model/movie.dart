@@ -32,8 +32,10 @@ class Movie {
   factory Movie.fromJson(Map<String, dynamic> map) {
     return Movie(
         description: map[keyDescription],
-        poster: map[keyPoster],
-        backdrop: map[keyBackdrop],
+        // poster: map[keyPoster],
+        // backdrop: map[keyBackdrop],
+        poster: 'https://picsum.photos/400/400',
+        backdrop: 'https://picsum.photos/400/400',
         imdbRating: map[keyImdbRating],
         classification: map[keyClassification],
         genreList: (map[keyGenres] as List).map<Genre>((e) => Genre.getGenre(e)).toList(),

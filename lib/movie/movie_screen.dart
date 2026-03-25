@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:now_movie/core/model/movie.dart';
 import 'package:now_movie/core/util/sizes.dart';
+import 'package:now_movie/core/widget/base_screen.dart';
 import 'package:now_movie/movie/movie_controller.dart';
 
 class MovieScreen extends GetView<MovieController> {
@@ -12,17 +13,20 @@ class MovieScreen extends GetView<MovieController> {
   Widget build(BuildContext context) {
     return Obx(() {
       final movie = controller.movie.value;
-      return SingleChildScrollView(
-          child: Column(
-        children: [
-          CachedNetworkImage(
-            fit: BoxFit.fitWidth,
-            width: MediaQuery.of(context).size.width,
-            imageUrl: movie.backdrop,
-          ),
-          DetailsView(movie)
-        ],
-      ));
+      return BaseScreen(
+        controller: controller,
+        SingleChildScrollView(
+            child: Column(
+          children: [
+            CachedNetworkImage(
+              fit: BoxFit.fitWidth,
+              width: MediaQuery.of(context).size.width,
+              imageUrl: movie.backdrop,
+            ),
+            // DetailsView(movie)
+          ],
+        )),
+      );
     });
   }
 }
@@ -70,17 +74,21 @@ class TextBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(paddingXS),
-      margin: EdgeInsets.only(right: paddingXS),
-      decoration: BoxDecoration(
-          color: Color.fromRGBO(65, 65, 65, 1), borderRadius: BorderRadius.all(Radius.circular(5))),
-      child: Text(
-        text,
-        style: Theme.of(context)
-            .textTheme
-            .bodyMedium
-            ?.copyWith(color: Color.fromRGBO(198, 198, 198, 1)),
+    return InkWell(
+      onTap: MovieController.to.simulateLoading,
+      child: Container(
+        padding: EdgeInsets.all(paddingXS),
+        margin: EdgeInsets.only(right: paddingXS),
+        decoration: BoxDecoration(
+            color: Color.fromRGBO(65, 65, 65, 1),
+            borderRadius: BorderRadius.all(Radius.circular(5))),
+        child: Text(
+          text,
+          style: Theme.of(context)
+              .textTheme
+              .bodyMedium
+              ?.copyWith(color: Color.fromRGBO(198, 198, 198, 1)),
+        ),
       ),
     );
   }

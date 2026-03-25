@@ -49,11 +49,10 @@ class BaseScreen extends StatelessWidget {
         resizeToAvoidBottomInset: resizeToAvoidBottomPadding,
         appBar: title == null ? null : _appBar(ctx),
         body: SafeArea(child: body),
+        backgroundColor: Colors.transparent,
         floatingActionButton: floatingActionButton,
       );
 
-  _appBar(ctx) => AppBar(
-      title: Text(title!),
-      backgroundColor: Colors.white,
-      actions: appBarActions);
+  _appBar(ctx) =>
+      AppBar(title: Text(title!), backgroundColor: Colors.white, actions: appBarActions);
 }

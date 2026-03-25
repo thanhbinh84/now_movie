@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
+import 'package:lottie/lottie.dart';
 import 'package:now_movie/core/model/movie.dart';
 import 'package:now_movie/core/util/sizes.dart';
 import 'package:now_movie/core/widget/base_screen.dart';
@@ -20,10 +21,12 @@ class GenreListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
-      final genreMovieMap = DashboardController.to.genreMovieMap.value;
-      return _listView(context, genreMovieMap);
-    });
+    return Lottie.network(
+        'https://raw.githubusercontent.com/xvrh/lottie-flutter/master/example/assets/Mobilo/A.json');
+    // return Obx(() {
+    //   final genreMovieMap = DashboardController.to.genreMovieMap.value;
+    //   return _listView(context, genreMovieMap);
+    // });
   }
 
   _listView(context, Map<Genre, List<Movie>> map) {
@@ -92,9 +95,8 @@ class MovieItem extends StatelessWidget {
               ),
             ),
             Positioned.fill(
-                child: Container(
-                    alignment: Alignment.bottomLeft,
-                    child: BorderText('${index + 1}')))
+                child:
+                    Container(alignment: Alignment.bottomLeft, child: BorderText('${index + 1}')))
           ])),
     );
   }
