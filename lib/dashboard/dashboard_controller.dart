@@ -43,5 +43,5 @@ class DashboardController extends BaseController {
     return genreMovieMap;
   }
 
-  goToMovieScreen(Movie movie) => Get.toNamed(Routes.movie, arguments: movie);
+  goToMovieScreen(Movie movie) => Get.toNamed(movieRoute, arguments: movie);
 }

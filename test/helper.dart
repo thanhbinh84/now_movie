@@ -48,7 +48,7 @@ extension PumpGetApp on WidgetTester {
   Future<void> pumpGetAppWithRoute(Widget widget) async {
     await _setSurfaceSize(binding);
     return pumpWidget(GetMaterialApp(
-      getPages: Routes.routes,
+      getPages: routes,
       home: widget,
     ));
   }

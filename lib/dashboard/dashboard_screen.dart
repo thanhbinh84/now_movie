@@ -21,12 +21,10 @@ class GenreListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Lottie.network(
-        'https://raw.githubusercontent.com/xvrh/lottie-flutter/master/example/assets/Mobilo/A.json');
-    // return Obx(() {
-    //   final genreMovieMap = DashboardController.to.genreMovieMap.value;
-    //   return _listView(context, genreMovieMap);
-    // });
+    return Obx(() {
+      final genreMovieMap = DashboardController.to.genreMovieMap.value;
+      return _listView(context, genreMovieMap);
+    });
   }
 
   _listView(context, Map<Genre, List<Movie>> map) {
